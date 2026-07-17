@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - LMS Joss Cósmica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-950 text-gray-100 min-h-screen p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Encabezado -->
+        <div class="flex justify-between items-center mb-8 border-b border-gray-800 pb-5">
+            <div>
+                <h1 class="text-3xl font-extrabold text-indigo-400">Panel de Control</h1>
+                <p class="text-gray-400">Verifica y aprueba los accesos de los alumnos</p>
+            </div>
+            <a href="/reportar-pago"
+                class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-sm font-semibold rounded-lg border border-gray-700 transition-colors">
+                Ir al Reporte Público
+            </a>
+        </div>
+
+        <!-- Tabla de Pagos Pendientes -->
+        <div class="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden shadow-xl">
+            <div class="px-6 py-4 border-b border-gray-800">
+                <h2 class="text-lg font-bold text-gray-200">Reportes de Pago Pendientes</h2>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr
+                            class="bg-gray-800/50 text-gray-400 text-xs uppercase font-semibold border-b border-gray-800">
+                            <th class="px-6 py-4">Usuario (Correo)</th>
+                            <th class="px-6 py-4">Método</th>
+                            <th class="px-6 py-4">Monto</th>
+                            <th class="px-6 py-4">Referencia</th>
+                            <th class="px-6 py-4">Comprobante</th>
+                            <th class="px-6 py-4 text-right">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-800">
+                        {% if pagos %}
+                        {% for pago in pagos %}
+                        <tr class="hover:bg-gray-800/30 transition-colors text-sm">
+                            <td class="px-6 py-4 font-medium text-white">{{ pago.correo_usuario }}</td>
+                            <td class="px-6 py-4 text-gray-300">{{ pago.metodo_pago }}</td>
+                            <td class="px-6 py-4 text-emerald-400 font-semibold">${{ pago.monto }}</td>
+                            <td class="px-6 py-4 text-gray-400 font-mono">{{ pago.referencia }}</td>
+                            <td class="px-6 py-4">
+                                <a href="{{ pago.comprobante_img }}" target="_blank"
+                                    class="text-indigo-400 hover:text-indigo-300 underline inline-flex items-center gap-1">
+                                    Ver Capture
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14">
+                                        </path>
+                                    </svg>
+                                </a>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <form action="/admin/aprobar-pago/{{ pago.id }}" method="POST" class="inline">
+                                    <button type="submit"
+                                        class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-bold rounded transition-colors shadow">
+                                        Aprobar Acceso
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="px-6 py-10 text-center text-gray-500">
+                                No hay pagos pendientes por verificar. ¡Todo al día!
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

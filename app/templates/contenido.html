@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área de Miembros - LMS Joss Cósmica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-950 text-gray-100 min-h-screen p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Barra de navegación del área privada -->
+        <div class="flex justify-between items-center mb-12 border-b border-gray-800 pb-5">
+            <div>
+                <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">Área de Miembros</span>
+                <h1 class="text-2xl font-extrabold">LMS Joss Cósmica</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-gray-400 font-medium">Hola, <span class="text-gray-200">{{ usuario
+                        }}</span></span>
+                <a href="/logout"
+                    class="px-3 py-1.5 bg-red-950 hover:bg-red-900 border border-red-800 text-xs font-semibold rounded-lg text-red-200 transition-colors">
+                    Cerrar Sesión
+                </a>
+            </div>
+        </div>
+
+        <!-- Contenido Educativo -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 shadow-lg">
+                <div
+                    class="bg-indigo-900/40 text-indigo-300 text-xs font-bold px-2.5 py-1 rounded-md inline-block mb-4">
+                    Clase Activa</div>
+                <h2 class="text-xl font-bold text-white mb-2">Bienvenido al Cosmos del Aprendizaje</h2>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">Aquí se listarán todos los módulos formativos,
+                    videos exclusivos y material descargable de Joss.</p>
+                <div class="h-48 bg-gray-950 border border-gray-800 rounded-lg flex items-center justify-center">
+                    <span class="text-gray-600 text-sm font-mono">[Reproductor de Video Cosmico]</span>
+                </div>
+            </div>
+
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 shadow-lg flex flex-col justify-between">
+                <div>
+                    <div
+                        class="bg-emerald-900/40 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-md inline-block mb-4">
+                        Soporte</div>
+                    <h2 class="text-xl font-bold text-white mb-2">Comunidad VIP</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed">Tienes acceso completo garantizado por haber
+                        completado exitosamente tu verificación de pago.</p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-gray-850">
+                    <a href="#"
+                        class="block text-center py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg text-sm transition-colors">
+                        Unirse al Grupo de Alumnos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
